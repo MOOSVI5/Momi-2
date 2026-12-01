@@ -1,6 +1,6 @@
 import React from 'react';
 import { useMomi, ScreenTab } from '../../context/MomiContext';
-import { Home, Search, PlusSquare, Tv, Gamepad2, User } from 'lucide-react';
+import { Home, Search, PlusSquare, Tv, BarChart3, User } from 'lucide-react';
 
 export const BottomNav: React.FC = () => {
   const { activeScreen, setActiveScreen } = useMomi();
@@ -10,7 +10,7 @@ export const BottomNav: React.FC = () => {
     { id: 'search', label: 'Explore', icon: Search },
     { id: 'create', label: 'Create', icon: PlusSquare },
     { id: 'clips', label: 'Clips', icon: Tv },
-    { id: 'games', label: 'Arcade', icon: Gamepad2 },
+    { id: 'studio', label: 'Studio', icon: BarChart3 },
     { id: 'profile', label: 'Profile', icon: User },
   ];
 

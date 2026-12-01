@@ -12,7 +12,7 @@ import { HomeScreen } from './components/home/HomeScreen';
 import { ExploreScreen } from './components/explore/ExploreScreen';
 import { CreatePostScreen } from './components/create/CreatePostScreen';
 import { ReelsScreen } from './components/clips/ReelsScreen';
-import { GamesHomeScreen } from './components/games/GamesHomeScreen';
+import { CreatorStudioScreen } from './components/studio/CreatorStudioScreen';
 import { ProfileScreen } from './components/profile/ProfileScreen';
 import { MessagesScreen } from './components/messages/MessagesScreen';
 import { NotificationsScreen } from './components/notifications/NotificationsScreen';
@@ -32,7 +32,7 @@ const MomiAppContent: React.FC = () => {
       case 'search': return <ExploreScreen />;
       case 'create': return <CreatePostScreen />;
       case 'clips': return <ReelsScreen />;
-      case 'games': return <GamesHomeScreen />;
+      case 'studio': return <CreatorStudioScreen />;
       case 'profile': return <ProfileScreen />;
       case 'messages': return <MessagesScreen />;
       case 'notifications': return <NotificationsScreen />;

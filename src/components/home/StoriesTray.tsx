@@ -27,7 +27,7 @@ export const StoriesTray: React.FC = () => {
 
       {/* Go Live Launcher Tile */}
       <div 
-        onClick={() => setActiveScreen('games')} // or go live screen
+        onClick={() => setActiveScreen('create')} 
         className="flex flex-col items-center gap-1 cursor-pointer shrink-0"
       >
         <div className="w-16 h-16 rounded-full border-2 border-rose-500 p-0.5 relative flex items-center justify-center bg-gradient-to-tr from-rose-600 to-amber-500">

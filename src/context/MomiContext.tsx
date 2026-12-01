@@ -16,7 +16,7 @@ export type ScreenTab =
   | 'search' 
   | 'create' 
   | 'clips' 
-  | 'games' 
+  | 'studio' 
   | 'profile' 
   | 'messages' 
   | 'notifications' 
