@@ -5,7 +5,8 @@
 
 import React, { Component, type ErrorInfo, type ReactNode } from 'react';
 import { MomiProvider, useMomi } from './context/MomiContext';
-import { AndroidFrame } from './components/android/AndroidFrame';
+import { MobileAppShell } from './components/layout/MobileAppShell';
+import { OfflineIndicator } from './components/pwa/PWAInstallButton';
 import { TopBar } from './components/navigation/TopBar';
 import { BottomNav } from './components/navigation/BottomNav';
 import { HomeScreen } from './components/home/HomeScreen';
@@ -98,22 +99,23 @@ const MomiAppContent: React.FC = () => {
 
   if (!isInitialized) {
     return (
-      <AndroidFrame>
-        <div className="flex flex-col items-center justify-center min-h-full px-6 text-center">
+      <MobileAppShell>
+        <div className="flex flex-col items-center justify-center flex-1 px-6 text-center">
           <span className="font-serif italic font-extrabold text-4xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide mb-3">
             Momi
           </span>
           <div className="w-8 h-8 rounded-full border-2 border-emerald-500/30 border-t-emerald-400 animate-spin mb-3" />
           <p className="text-xs text-zinc-400">Starting Momi safely...</p>
         </div>
-      </AndroidFrame>
+      </MobileAppShell>
     );
   }
 
   return (
-    <AndroidFrame>
-      <div className="flex flex-col min-h-full relative">
+    <MobileAppShell>
+      <div className="flex flex-col min-h-full flex-1 relative">
         <TopBar />
+        <OfflineIndicator />
 
         {statusNotice && (
           <div className="sticky top-14 z-50 mx-3 mt-2">
@@ -143,7 +145,7 @@ const MomiAppContent: React.FC = () => {
         </main>
         <BottomNav />
       </div>
-    </AndroidFrame>
+    </MobileAppShell>
   );
 };
 

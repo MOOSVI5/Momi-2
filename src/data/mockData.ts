@@ -383,7 +383,7 @@ export const INITIAL_TRANSACTIONS: CreditTransaction[] = [
   {
     id: 'tx_2',
     userId: 'usr_me_101',
-    type: 'purchase_google',
+    type: 'purchase_instant',
     amountCredits: 1000,
     amountPkr: 2000,
     status: 'completed',

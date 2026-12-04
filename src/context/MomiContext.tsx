@@ -56,8 +56,6 @@ interface MomiContextType {
   setThemeMode: (mode: ThemeMode) => void;
   colorPalette: ColorPalette;
   setColorPalette: (palette: ColorPalette) => void;
-  androidFrameMode: boolean;
-  setAndroidFrameMode: (enabled: boolean) => void;
 
   posts: Post[];
   stories: Story[];
@@ -86,7 +84,7 @@ interface MomiContextType {
   deletePost: (postId: string) => void;
   sendMessage: (threadId: string, text: string, type?: 'text' | 'image' | 'audio' | 'game_invite', gameInvite?: any) => void;
   startNewThread: (participant: { id: string; name: string; avatar: string }) => string;
-  buyCreditsWithGoogle: (packName: string, credits: number, pricePkr: number) => void;
+  buyCreditsPack: (packName: string, credits: number, pricePkr: number) => void;
   submitPkrTransfer: (method: 'jazzcash' | 'easypaisa' | 'bank', tid: string, amountPkr: number, credits: number) => void;
   placeOrder: (product: MarketplaceProduct, address: string) => boolean;
   sendLiveGift: (streamId: string, giftName: string, costCredits: number) => boolean;
@@ -98,7 +96,6 @@ interface MomiContextType {
 
 const PREF_THEME_KEY = 'momi_theme_mode';
 const PREF_PALETTE_KEY = 'momi_color_palette';
-const PREF_ANDROID_FRAME_KEY = 'momi_android_frame_mode';
 
 const MomiContext = createContext<MomiContextType | undefined>(undefined);
 
@@ -116,9 +113,6 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
   const [colorPalette, setColorPalette] = useState<ColorPalette>(() =>
     readJsonStorage<ColorPalette>(PREF_PALETTE_KEY, 'emerald_maroon')
-  );
-  const [androidFrameMode, setAndroidFrameMode] = useState<boolean>(() =>
-    readJsonStorage<boolean>(PREF_ANDROID_FRAME_KEY, true)
   );
 
   const [posts, setPosts] = useState<Post[]>(() => INITIAL_POSTS);
@@ -162,10 +156,6 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     writeJsonStorage(PREF_PALETTE_KEY, colorPalette);
   }, [colorPalette]);
-
-  useEffect(() => {
-    writeJsonStorage(PREF_ANDROID_FRAME_KEY, androidFrameMode);
-  }, [androidFrameMode]);
 
   // Ordered, non-blocking startup sequence: initialize Supabase -> restore session -> mark ready
   useEffect(() => {
@@ -371,12 +361,12 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return newId;
   }, [threads]);
 
-  const buyCreditsWithGoogle = useCallback((_packName: string, credits: number, pricePkr: number) => {
+  const buyCreditsPack = useCallback((_packName: string, credits: number, pricePkr: number) => {
     setCurrentUser(prev => ({ ...prev, walletBalance: prev.walletBalance + credits }));
     const tx: CreditTransaction = {
       id: 'tx_' + Date.now(),
       userId: currentUser.id,
-      type: 'purchase_google',
+      type: 'purchase_instant',
       amountCredits: credits,
       amountPkr: pricePkr,
       status: 'completed',
@@ -487,8 +477,6 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setThemeMode,
     colorPalette,
     setColorPalette,
-    androidFrameMode,
-    setAndroidFrameMode,
     posts,
     stories,
     liveStreams,
@@ -513,7 +501,7 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     deletePost,
     sendMessage,
     startNewThread,
-    buyCreditsWithGoogle,
+    buyCreditsPack,
     submitPkrTransfer,
     placeOrder,
     sendLiveGift,
@@ -533,7 +521,6 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     currentUser,
     themeMode,
     colorPalette,
-    androidFrameMode,
     posts,
     stories,
     liveStreams,
@@ -556,7 +543,7 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     deletePost,
     sendMessage,
     startNewThread,
-    buyCreditsWithGoogle,
+    buyCreditsPack,
     submitPkrTransfer,
     placeOrder,
     sendLiveGift,

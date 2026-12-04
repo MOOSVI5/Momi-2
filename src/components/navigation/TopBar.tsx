@@ -1,23 +1,26 @@
 import React from 'react';
-import { useMomi, ScreenTab } from '../../context/MomiContext';
-import { 
-  Search, Bell, MessageCircle, Sparkles, ShoppingBag, Users, 
-  Tv, Compass, PlusSquare, Shield, Gamepad2, User
+import { useMomi } from '../../context/MomiContext';
+import { PWAInstallButton } from '../pwa/PWAInstallButton';
+import {
+  Bell, MessageCircle, Sparkles, ShoppingBag, Users
 } from 'lucide-react';
 
 export const TopBar: React.FC = () => {
-  const { activeScreen, setActiveScreen, notifications, threads } = useMomi();
+  const { setActiveScreen, notifications, threads } = useMomi();
 
   const unreadNotifications = notifications.filter(n => !n.read).length;
   const unreadMessages = threads.reduce((acc, t) => acc + t.unreadCount, 0);
 
   return (
     <header className="sticky top-0 z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60 px-4 py-2.5 flex items-center justify-between">
-      {/* Brand Logo with Cursive Script styling */}
-      <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveScreen('home')}>
-        <span className="font-serif italic font-extrabold text-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide">
-          Momi
-        </span>
+      {/* Brand Logo & Smartphone Install Trigger */}
+      <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveScreen('home')}>
+          <span className="font-serif italic font-extrabold text-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide">
+            Momi
+          </span>
+        </div>
+        <PWAInstallButton />
       </div>
 
       {/* Quick Action Icons */}

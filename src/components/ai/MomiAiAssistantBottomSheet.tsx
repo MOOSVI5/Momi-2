@@ -40,7 +40,7 @@ export const MomiAiAssistantBottomSheet: React.FC = () => {
   };
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(generatedCaption);
+    navigator.clipboard?.writeText(generatedCaption).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -54,7 +54,7 @@ export const MomiAiAssistantBottomSheet: React.FC = () => {
           </div>
           <div>
             <h2 className="text-base font-bold text-zinc-100">Momi AI Assistant</h2>
-            <p className="text-[11px] text-zinc-400">Powered by Google Gemini 2.5 Flash</p>
+            <p className="text-[11px] text-zinc-400">Creator Caption & Content Assistant</p>
           </div>
         </div>
         <button onClick={() => setActiveScreen('home')} className="text-zinc-400 hover:text-white px-2.5 py-1 bg-zinc-900 rounded-full text-xs">

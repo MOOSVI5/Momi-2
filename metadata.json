@@ -1,6 +1,6 @@
 {
   "name": "Momi - Android Social & Arcade",
-  "description": "Production-grade Android social media, creator economy, marketplace, and multiplayer arcade app powered by Supabase and Gemini AI.",
+  "description": "Installable social media, creator studio, marketplace, and arcade web application.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

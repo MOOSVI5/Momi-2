@@ -3,7 +3,7 @@ import { useMomi } from '../../context/MomiContext';
 import { Wallet, CreditCard, Send, ShieldCheck, CheckCircle2, Award, History } from 'lucide-react';
 
 export const WalletScreen: React.FC = () => {
-  const { currentUser, buyCreditsWithGoogle, submitPkrTransfer, transactions, showNotice } = useMomi();
+  const { currentUser, buyCreditsPack, submitPkrTransfer, transactions, showNotice } = useMomi();
   const [activeTab, setActiveTab] = useState<'credits' | 'pkr' | 'history'>('credits');
   const [transferMethod, setTransferMethod] = useState<'jazzcash' | 'easypaisa' | 'bank'>('jazzcash');
   const [tidInput, setTidInput] = useState('');
@@ -74,7 +74,7 @@ export const WalletScreen: React.FC = () => {
       {/* Buy Credits Tab */}
       {activeTab === 'credits' && (
         <div className="space-y-3">
-          <h3 className="text-xs font-bold text-zinc-300 mb-2">Google Play Billing & Instant Packs</h3>
+          <h3 className="text-xs font-bold text-zinc-300 mb-2">Instant Credit Packs</h3>
           {creditPacks.map((pack, i) => (
             <div key={i} className={`bg-zinc-900/90 border p-4 rounded-2xl flex items-center justify-between shadow-lg ${pack.popular ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-zinc-800'}`}>
               <div>
@@ -83,7 +83,7 @@ export const WalletScreen: React.FC = () => {
                 <p className="text-xs text-emerald-400 font-bold mt-0.5">🪙 {pack.credits} Credits</p>
               </div>
               <button 
-                onClick={() => buyCreditsWithGoogle(pack.name, pack.credits, pack.pkr)}
+                onClick={() => buyCreditsPack(pack.name, pack.credits, pack.pkr)}
                 className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow transition"
               >
                 ₨ {pack.pkr.toLocaleString()}

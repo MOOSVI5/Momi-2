@@ -34,7 +34,7 @@ export const AdminConsole: React.FC = () => {
                 : 'bg-zinc-900 text-zinc-400 hover:text-white'
             }`}
           >
-            {tab === 'reports' ? 'Moderation' : tab === 'pkr' ? 'PKR Approvals' : tab === 'ads' ? 'AdMob / Start.io' : 'Supabase Inspector'}
+            {tab === 'reports' ? 'Moderation' : tab === 'pkr' ? 'PKR Approvals' : tab === 'ads' ? 'Placements' : 'Supabase Inspector'}
           </button>
         ))}
       </div>
@@ -99,15 +99,15 @@ export const AdminConsole: React.FC = () => {
         </div>
       )}
 
-      {/* AdMob & Start.io */}
+      {/* Sponsored Placements */}
       {activeTab === 'ads' && (
         <div className="bg-zinc-900/90 border border-zinc-800 p-4 rounded-2xl space-y-4 text-xs">
-          <h3 className="font-bold text-zinc-300">Monetization & Ad Networks</h3>
+          <h3 className="font-bold text-zinc-300">Monetization & Sponsored Placements</h3>
           
           <div className="flex items-center justify-between bg-zinc-950 p-3 rounded-xl">
             <div>
-              <span className="font-bold text-zinc-100 block">Google AdMob Interstitials & Banners</span>
-              <span className="text-[10px] text-zinc-400">Display ads interleaved in feed</span>
+              <span className="font-bold text-zinc-100 block">In-Feed Sponsored Banners</span>
+              <span className="text-[10px] text-zinc-400">Display promoted creator cards interleaved in feed</span>
             </div>
             <button 
               onClick={() => setAdMobEnabled(!adMobEnabled)}
@@ -119,8 +119,8 @@ export const AdminConsole: React.FC = () => {
 
           <div className="flex items-center justify-between bg-zinc-950 p-3 rounded-xl">
             <div>
-              <span className="font-bold text-zinc-100 block">Start.io SDK Native Ads</span>
-              <span className="text-[10px] text-zinc-400">Alternative monetization network</span>
+              <span className="font-bold text-zinc-100 block">Partner Promo Cards</span>
+              <span className="text-[10px] text-zinc-400">Secondary creator promotion slot</span>
             </div>
             <button 
               onClick={() => setStartIoEnabled(!startIoEnabled)}

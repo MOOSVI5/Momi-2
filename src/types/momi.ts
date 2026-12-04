@@ -183,7 +183,7 @@ export interface GameRoom {
 export interface CreditTransaction {
   id: string;
   userId: string;
-  type: 'purchase_google' | 'pkr_jazzcash' | 'pkr_easypaisa' | 'pkr_bank' | 'gift_sent' | 'gift_received' | 'boost_spend' | 'game_reward';
+  type: 'purchase_instant' | 'pkr_jazzcash' | 'pkr_easypaisa' | 'pkr_bank' | 'gift_sent' | 'gift_received' | 'boost_spend' | 'game_reward';
   amountCredits: number;
   amountPkr?: number;
   status: 'pending' | 'approved' | 'rejected' | 'completed';

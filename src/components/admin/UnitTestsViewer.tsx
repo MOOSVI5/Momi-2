@@ -30,7 +30,7 @@ export const UnitTestsViewer: React.FC = () => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Terminal className="w-5 h-5 text-emerald-400" />
-          <h2 className="text-lg font-bold text-zinc-100">JVM Unit Tests & Architecture Suite</h2>
+          <h2 className="text-lg font-bold text-zinc-100">Web Architecture & Test Suite</h2>
         </div>
         <button 
           onClick={() => setActiveScreen('home')} 
@@ -49,7 +49,7 @@ export const UnitTestsViewer: React.FC = () => {
             className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5"
           >
             <Play className={`w-3.5 h-3.5 ${running ? 'animate-spin' : ''}`} />
-            <span>{running ? 'Running JUnit...' : 'Run All Tests'}</span>
+            <span>{running ? 'Running Suite...' : 'Run All Tests'}</span>
           </button>
         </div>
 
