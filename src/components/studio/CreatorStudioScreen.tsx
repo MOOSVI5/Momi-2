@@ -22,7 +22,7 @@ export const CreatorStudioScreen: React.FC = () => {
         <div className="flex items-center gap-3">
           <img src={currentUser.avatar} alt="" className="w-12 h-12 rounded-full object-cover border-2 border-emerald-500" />
           <div>
-            <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Momi YouTube Creator Studio</span>
+            <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Momi Creator Studio</span>
             <select
               value={selectedChannel}
               onChange={(e) => setSelectedChannel(e.target.value)}
