@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useMomi } from '../../context/MomiContext';
-import { Sparkles, Send, Bot, Copy, Check } from 'lucide-react';
-import { GoogleGenAI } from '@google/genai';
+import { Sparkles, Copy, Check } from 'lucide-react';
 
 export const MomiAiAssistantBottomSheet: React.FC = () => {
   const { setActiveScreen } = useMomi();
@@ -10,33 +9,25 @@ export const MomiAiAssistantBottomSheet: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const generateWithGemini = async (e: React.FormEvent) => {
+  const generateCaption = (e: React.FormEvent) => {
     e.preventDefault();
     if (!topic.trim()) return;
     setLoading(true);
 
-    try {
-      const apiKey = process.env.GEMINI_API_KEY || '';
-      if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-        // Fallback intelligent generator if no API key is injected
-        setTimeout(() => {
-          setGeneratedCaption(`🚀 Exploring the ultimate vibes of ${topic}! Absolutely loving this journey on Momi. Join the arcade tournament and check out my latest drop! ✨\n\n#${topic.replace(/\s+/g, '')} #MomiCreator #PakistanTravel #Viral`);
-          setLoading(false);
-        }, 800);
-        return;
-      }
+    const cleanTag = topic
+      .trim()
+      .replace(/[^a-zA-Z0-9\s]/g, '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join('');
 
-      const ai = new GoogleGenAI({ apiKey });
-      const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: `Generate an engaging viral social media caption with trending hashtags and emojis for a creator post about: ${topic}`,
-      });
-      setGeneratedCaption(response.text || 'Generated caption error.');
-    } catch (err) {
-      setGeneratedCaption(`🔥 Epic content drop featuring ${topic}! Join the Momi community today. #MomiApp #Trending`);
-    } finally {
+    setTimeout(() => {
+      setGeneratedCaption(
+        `Exploring the ultimate vibes of ${topic.trim()}! Loving this moment on Momi — join the community and check out the latest drop.\n\n#${cleanTag || 'MomiDrop'} #MomiCreator #Trending #Community`
+      );
       setLoading(false);
-    }
+    }, 350);
   };
 
   const copyToClipboard = () => {
@@ -62,7 +53,7 @@ export const MomiAiAssistantBottomSheet: React.FC = () => {
         </button>
       </div>
 
-      <form onSubmit={generateWithGemini} className="bg-zinc-900/90 border border-zinc-800 p-4 rounded-3xl space-y-4 shadow-xl mb-4">
+      <form onSubmit={generateCaption} className="bg-zinc-900/90 border border-zinc-800 p-4 rounded-3xl space-y-4 shadow-xl mb-4">
         <div>
           <label className="text-xs text-zinc-300 block mb-1">What is your post about?</label>
           <input 

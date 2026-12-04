@@ -29,8 +29,10 @@ jobs:
           cache: 'npm'
 
       - name: Install & Build Web App
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: |
-          npm ci
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Publish ./dist to gh-pages Branch
