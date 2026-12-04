@@ -2,11 +2,11 @@ import React from 'react';
 import { useMomi } from '../../context/MomiContext';
 import { PWAInstallButton } from '../pwa/PWAInstallButton';
 import {
-  Bell, MessageCircle, Sparkles, ShoppingBag, Users
+  Bell, MessageCircle, Sparkles, ShoppingBag, Users, LogIn
 } from 'lucide-react';
 
 export const TopBar: React.FC = () => {
-  const { setActiveScreen, notifications, threads } = useMomi();
+  const { setActiveScreen, notifications, threads, supabaseStatus, isAuthenticated, openAuthModal } = useMomi();
 
   const unreadNotifications = notifications.filter(n => !n.read).length;
   const unreadMessages = threads.reduce((acc, t) => acc + t.unreadCount, 0);
@@ -25,6 +25,17 @@ export const TopBar: React.FC = () => {
 
       {/* Quick Action Icons */}
       <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
+        {supabaseStatus === 'ready' && !isAuthenticated && (
+          <button
+            type="button"
+            onClick={openAuthModal}
+            className="px-2 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1 mr-1 transition"
+            title="Sign in to Momi Core"
+          >
+            <LogIn className="w-3 h-3" />
+            <span>Sign In</span>
+          </button>
+        )}
         {/* Marketplace */}
         <button 
           onClick={() => setActiveScreen('marketplace')}

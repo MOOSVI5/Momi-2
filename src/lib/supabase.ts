@@ -123,7 +123,7 @@ export function initializeSupabase(): SupabaseInitResult {
         storage: safeStorage,
         persistSession: true,
         autoRefreshToken: true,
-        detectSessionInUrl: false,
+        detectSessionInUrl: true,
       },
     });
     cachedResult = {

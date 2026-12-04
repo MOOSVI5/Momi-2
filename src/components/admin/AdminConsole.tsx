@@ -6,7 +6,7 @@ export const AdminConsole: React.FC = () => {
   const { 
     reports, resolveReport, transactions, approvePkrTransaction, 
     adMobEnabled, setAdMobEnabled, startIoEnabled, setStartIoEnabled, 
-    setActiveScreen 
+    setActiveScreen, supabaseStatus, authEmail, refreshCloudData, initError
   } = useMomi();
   const [activeTab, setActiveTab] = useState<'reports' | 'pkr' | 'ads' | 'db'>('reports');
 
@@ -15,7 +15,7 @@ export const AdminConsole: React.FC = () => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-6 h-6 text-emerald-400" />
-          <h2 className="text-lg font-bold text-zinc-100">Momi Owner & Admin Console</h2>
+          <h2 className="text-lg font-bold text-zinc-100">Momi Core Owner & Admin Console</h2>
         </div>
         <button onClick={() => setActiveScreen('home')} className="text-zinc-400 hover:text-white px-3 py-1 bg-zinc-900 rounded-full text-xs">
           ✕ Exit
@@ -136,15 +136,30 @@ export const AdminConsole: React.FC = () => {
       {activeTab === 'db' && (
         <div className="bg-zinc-900/90 border border-zinc-800 p-4 rounded-2xl text-xs space-y-3 font-mono">
           <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
-            <span className="font-bold text-emerald-400">Supabase PostgreSQL Schema Status</span>
-            <span className="text-emerald-500">Connected 🟢</span>
+            <span className="font-bold text-emerald-400">Supabase PostgreSQL Status</span>
+            <span className={supabaseStatus === 'ready' ? 'text-emerald-400' : 'text-amber-400'}>
+              {supabaseStatus === 'ready' ? 'Connected' : supabaseStatus === 'fallback' ? 'Local Fallback (No Keys)' : 'Error'}
+            </span>
           </div>
-          <p className="text-zinc-300">Tables Active: profiles, posts, comments, stories, follows, notifications, message_threads, chat_messages, live_streams, wallets, credit_transactions, market_products, market_orders, game_rooms, content_reports, pages, groups.</p>
+          <p className="text-zinc-300">
+            Auth Session: {authEmail || 'Not signed in'}
+          </p>
+          {initError && <p className="text-rose-400">Init Error: {initError}</p>}
+          <p className="text-zinc-300">Tables: profiles, posts, comments, stories, user_interactions, notifications, threads, chat_messages, live_streams, wallets, credit_transactions, market_products, market_orders, content_reports, pages, groups, app_config.</p>
           <div className="bg-zinc-950 p-3 rounded-xl text-[11px] text-zinc-400 space-y-1">
-            <p>• Row Level Security (RLS): Enabled on all tables</p>
-            <p>• Realtime WebSocket Publication: Active</p>
-            <p>• Storage Buckets: momi-avatars, momi-media, momi-videos</p>
+            <p>• Row Level Security (RLS): Enforced server-side</p>
+            <p>• Realtime WebSocket Channel: momi-core-realtime</p>
+            <p>• Auth Mode: Email/Password + Google OAuth</p>
           </div>
+          {supabaseStatus === 'ready' && (
+            <button
+              type="button"
+              onClick={() => refreshCloudData()}
+              className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-sans font-bold text-xs transition"
+            >
+              Sync Cloud Data Now
+            </button>
+          )}
         </div>
       )}
     </div>

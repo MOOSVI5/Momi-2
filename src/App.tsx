@@ -23,6 +23,7 @@ import { WalletScreen } from './components/wallet/WalletScreen';
 import { AdminConsole } from './components/admin/AdminConsole';
 import { MomiAiAssistantBottomSheet } from './components/ai/MomiAiAssistantBottomSheet';
 import { UnitTestsViewer } from './components/admin/UnitTestsViewer';
+import { AuthModal } from './components/auth/AuthModal';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -144,6 +145,7 @@ const MomiAppContent: React.FC = () => {
           {renderScreen()}
         </main>
         <BottomNav />
+        <AuthModal />
       </div>
     </MobileAppShell>
   );
