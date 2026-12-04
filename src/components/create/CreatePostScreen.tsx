@@ -3,7 +3,7 @@ import { useMomi } from '../../context/MomiContext';
 import { Image, Video, Sparkles, MapPin, Hash, Tag, Music, Check } from 'lucide-react';
 
 export const CreatePostScreen: React.FC = () => {
-  const { createPost, communities } = useMomi();
+  const { createPost, communities, showNotice } = useMomi();
   const [postType, setPostType] = useState<'post' | 'clip' | 'story'>('post');
   const [caption, setCaption] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('Cinematic Gold');
@@ -23,7 +23,7 @@ export const CreatePostScreen: React.FC = () => {
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
     if (!caption.trim()) {
-      alert('Please enter a caption for your post.');
+      showNotice('Please enter a caption for your post.', 'error');
       return;
     }
     

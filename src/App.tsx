@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { Component, type ErrorInfo, type ReactNode } from 'react';
 import { MomiProvider, useMomi } from './context/MomiContext';
 import { AndroidFrame } from './components/android/AndroidFrame';
 import { TopBar } from './components/navigation/TopBar';
@@ -23,8 +23,58 @@ import { AdminConsole } from './components/admin/AdminConsole';
 import { MomiAiAssistantBottomSheet } from './components/ai/MomiAiAssistantBottomSheet';
 import { UnitTestsViewer } from './components/admin/UnitTestsViewer';
 
+interface ErrorBoundaryState {
+  hasError: boolean;
+  errorMessage: string;
+}
+
+class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+  state: ErrorBoundaryState = {
+    hasError: false,
+    errorMessage: '',
+  };
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return {
+      hasError: true,
+      errorMessage: error?.message || 'Unexpected startup error occurred.',
+    };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error('Momi launch boundary caught error:', error, info);
+  }
+
+  private handleReset = () => {
+    this.setState({ hasError: false, errorMessage: '' });
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
+          <div className="max-w-sm w-full bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center shadow-2xl">
+            <h1 className="font-serif italic font-extrabold text-3xl text-emerald-400 mb-2">Momi</h1>
+            <p className="text-sm font-semibold text-zinc-100 mb-1">Unable to start cleanly</p>
+            <p className="text-xs text-zinc-400 mb-5 break-words">{this.state.errorMessage}</p>
+            <button
+              type="button"
+              onClick={this.handleReset}
+              className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+            >
+              Retry Launch
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 const MomiAppContent: React.FC = () => {
-  const { activeScreen } = useMomi();
+  const { activeScreen, isInitialized, statusNotice, clearNotice } = useMomi();
 
   const renderScreen = () => {
     switch (activeScreen) {
@@ -46,10 +96,48 @@ const MomiAppContent: React.FC = () => {
     }
   };
 
+  if (!isInitialized) {
+    return (
+      <AndroidFrame>
+        <div className="flex flex-col items-center justify-center min-h-full px-6 text-center">
+          <span className="font-serif italic font-extrabold text-4xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide mb-3">
+            Momi
+          </span>
+          <div className="w-8 h-8 rounded-full border-2 border-emerald-500/30 border-t-emerald-400 animate-spin mb-3" />
+          <p className="text-xs text-zinc-400">Starting Momi safely...</p>
+        </div>
+      </AndroidFrame>
+    );
+  }
+
   return (
     <AndroidFrame>
-      <div className="flex flex-col min-h-full">
+      <div className="flex flex-col min-h-full relative">
         <TopBar />
+
+        {statusNotice && (
+          <div className="sticky top-14 z-50 mx-3 mt-2">
+            <div
+              className={`px-3.5 py-2.5 rounded-2xl border shadow-xl text-xs font-medium flex items-center justify-between gap-3 ${
+                statusNotice.type === 'error'
+                  ? 'bg-rose-950/95 border-rose-500/50 text-rose-100'
+                  : statusNotice.type === 'success'
+                    ? 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100'
+                    : 'bg-zinc-900/95 border-zinc-700 text-zinc-100'
+              }`}
+            >
+              <span>{statusNotice.message}</span>
+              <button
+                type="button"
+                onClick={clearNotice}
+                className="text-[11px] opacity-75 hover:opacity-100 shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        )}
+
         <main className="flex-1">
           {renderScreen()}
         </main>
@@ -61,8 +149,10 @@ const MomiAppContent: React.FC = () => {
 
 export default function App() {
   return (
-    <MomiProvider>
-      <MomiAppContent />
-    </MomiProvider>
+    <AppErrorBoundary>
+      <MomiProvider>
+        <MomiAppContent />
+      </MomiProvider>
+    </AppErrorBoundary>
   );
 }

@@ -271,6 +271,7 @@ private fun AppNavigation(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val credentialManager = remember(context) { runCatching { CredentialManager.create(context) }.getOrNull() }
+    var isSessionRestored by remember(context) { mutableStateOf(MomiSupabaseClient.activeSession != null) }
 
     LaunchedEffect(context) {
         MomiSupabaseClient.sessionPersister = { updated ->
@@ -317,11 +318,21 @@ private fun AppNavigation(
         }.onFailure {
             Log.e("MomiSession", "Failed to restore session", it)
         }
+        isSessionRestored = true
     }
     val currentSession by MomiSupabaseClient.sessionFlow.collectAsStateWithLifecycle()
 
     val session = currentSession
-    if (session == null) {
+    if (!isSessionRestored && session == null) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background),
+            contentAlignment = Alignment.Center
+        ) {
+            androidx.compose.material3.CircularProgressIndicator()
+        }
+    } else if (session == null) {
         SignInScreen(
             onAuthSuccess = {
                 // MomiSupabaseClient.sessionFlow updates reactively and switches to LumaApp.

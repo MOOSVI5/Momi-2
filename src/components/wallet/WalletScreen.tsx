@@ -3,7 +3,7 @@ import { useMomi } from '../../context/MomiContext';
 import { Wallet, CreditCard, Send, ShieldCheck, CheckCircle2, Award, History } from 'lucide-react';
 
 export const WalletScreen: React.FC = () => {
-  const { currentUser, buyCreditsWithGoogle, submitPkrTransfer, transactions } = useMomi();
+  const { currentUser, buyCreditsWithGoogle, submitPkrTransfer, transactions, showNotice } = useMomi();
   const [activeTab, setActiveTab] = useState<'credits' | 'pkr' | 'history'>('credits');
   const [transferMethod, setTransferMethod] = useState<'jazzcash' | 'easypaisa' | 'bank'>('jazzcash');
   const [tidInput, setTidInput] = useState('');
@@ -18,14 +18,14 @@ export const WalletScreen: React.FC = () => {
   const handlePkrSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!tidInput.trim()) {
-      alert('Please enter your Transaction ID (TID) or receipt reference.');
+      showNotice('Please enter your Transaction ID (TID) or receipt reference.', 'error');
       return;
     }
     const pkr = Number(pkrAmountInput) || 2000;
     const credits = Math.floor(pkr * 0.5);
     submitPkrTransfer(transferMethod, tidInput, pkr, credits);
     setTidInput('');
-    alert(`PKR Transfer of PKR ${pkr} submitted successfully! Pending verification by Momi Admin.`);
+    showNotice(`PKR Transfer of PKR ${pkr} submitted successfully! Pending verification by Momi Admin.`, 'success');
   };
 
   return (

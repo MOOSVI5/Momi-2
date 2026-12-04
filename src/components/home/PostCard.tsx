@@ -8,7 +8,7 @@ import {
 import { InlinePostCommentsSection } from './InlinePostCommentsSection';
 
 export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
-  const { toggleLikePost, toggleSavePost, deletePost, currentUser, reportContent } = useMomi();
+  const { toggleLikePost, toggleSavePost, deletePost, currentUser, reportContent, showNotice } = useMomi();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showOptions, setShowOptions] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -23,15 +23,15 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
   };
 
   const handleShare = () => {
-    if (navigator.share) {
+    if (typeof navigator !== 'undefined' && navigator.share) {
       navigator.share({
         title: 'Momi Post',
         text: post.caption,
         url: `https://momi.app/post/${post.id}`
       }).catch(() => {});
     } else {
-      navigator.clipboard.writeText(`https://momi.app/post/${post.id}`);
-      alert('Post deep link copied to clipboard: momi://post/' + post.id);
+      navigator.clipboard?.writeText(`https://momi.app/post/${post.id}`).catch(() => {});
+      showNotice(`Post deep link copied: momi://post/${post.id}`, 'info');
     }
   };
 
