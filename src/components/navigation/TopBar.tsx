@@ -12,23 +12,23 @@ export const TopBar: React.FC = () => {
   const unreadMessages = threads.reduce((acc, t) => acc + t.unreadCount, 0);
 
   return (
-    <header className="sticky top-0 z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60 px-4 py-2.5 flex items-center justify-between">
+    <header className="sticky top-0 z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60 px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
       {/* Brand Logo & Smartphone Install Trigger */}
-      <div className="flex items-center gap-2.5">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => setActiveScreen('home')}>
-          <span className="font-serif italic font-extrabold text-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide">
-            Momi
+      <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 cursor-pointer shrink-0" onClick={() => setActiveScreen('home')}>
+          <span className="font-serif italic font-extrabold text-lg sm:text-2xl whitespace-nowrap bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide">
+            Momi Core
           </span>
         </div>
         <PWAInstallButton />
       </div>
 
       {/* Quick Action Icons */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
         {/* Marketplace */}
         <button 
           onClick={() => setActiveScreen('marketplace')}
-          className="p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition relative"
+          className="p-1.5 sm:p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition relative"
           title="Marketplace"
         >
           <ShoppingBag className="w-5 h-5 text-amber-400" />
@@ -37,7 +37,7 @@ export const TopBar: React.FC = () => {
         {/* Communities / Pages & Groups */}
         <button 
           onClick={() => setActiveScreen('communities')}
-          className="p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition"
+          className="p-1.5 sm:p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition"
           title="Pages & Groups"
         >
           <Users className="w-5 h-5 text-teal-400" />
@@ -46,8 +46,8 @@ export const TopBar: React.FC = () => {
         {/* AI Assistant */}
         <button 
           onClick={() => setActiveScreen('ai_assistant')}
-          className="p-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition"
-          title="Momi AI Assistant"
+          className="p-1.5 sm:p-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition"
+          title="Momi Core AI Assistant"
         >
           <Sparkles className="w-5 h-5" />
         </button>
@@ -55,7 +55,7 @@ export const TopBar: React.FC = () => {
         {/* Notifications */}
         <button 
           onClick={() => setActiveScreen('notifications')}
-          className="p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition relative"
+          className="p-1.5 sm:p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition relative"
           title="Notifications"
         >
           <Bell className="w-5 h-5" />
@@ -67,7 +67,7 @@ export const TopBar: React.FC = () => {
         {/* Messages */}
         <button 
           onClick={() => setActiveScreen('messages')}
-          className="p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition relative"
+          className="p-1.5 sm:p-2 rounded-full hover:bg-zinc-800 text-zinc-300 transition relative"
           title="Direct Messages"
         >
           <MessageCircle className="w-5 h-5" />

@@ -25,7 +25,7 @@ export const PWAInstallButton: React.FC = () => {
         type="button"
         onClick={handleClick}
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition"
-        title="Install Momi on your smartphone"
+        title="Install Momi Core on your smartphone"
       >
         <Download className="w-3.5 h-3.5" />
         <span>Install</span>
@@ -37,7 +37,7 @@ export const PWAInstallButton: React.FC = () => {
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2 text-emerald-400">
                 <Smartphone className="w-5 h-5" />
-                <h3 className="font-bold text-base">Install Momi App</h3>
+                <h3 className="font-bold text-base">Install Momi Core</h3>
               </div>
               <button
                 type="button"
@@ -49,7 +49,7 @@ export const PWAInstallButton: React.FC = () => {
             </div>
 
             <p className="text-xs text-zinc-300 mb-4 leading-relaxed">
-              Add Momi to your smartphone home screen for full-screen standalone launch and offline support:
+              Add Momi Core to your smartphone home screen for full-screen standalone launch and offline support:
             </p>
 
             {isIOS ? (

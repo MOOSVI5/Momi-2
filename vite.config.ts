@@ -23,8 +23,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: basePath,
-          name: 'Momi - Social, Creator Studio & Arcade',
-          short_name: 'Momi',
+          name: 'Momi Core - Social, Creator Studio & Arcade',
+          short_name: 'Momi Core',
           description: 'Installable social media, creator studio, marketplace, and arcade web application.',
           theme_color: '#059669',
           background_color: '#09090b',

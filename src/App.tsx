@@ -55,7 +55,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
       return (
         <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-6">
           <div className="max-w-sm w-full bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center shadow-2xl">
-            <h1 className="font-serif italic font-extrabold text-3xl text-emerald-400 mb-2">Momi</h1>
+            <h1 className="font-serif italic font-extrabold text-3xl text-emerald-400 mb-2">Momi Core</h1>
             <p className="text-sm font-semibold text-zinc-100 mb-1">Unable to start cleanly</p>
             <p className="text-xs text-zinc-400 mb-5 break-words">{this.state.errorMessage}</p>
             <button
@@ -102,10 +102,10 @@ const MomiAppContent: React.FC = () => {
       <MobileAppShell>
         <div className="flex flex-col items-center justify-center flex-1 px-6 text-center">
           <span className="font-serif italic font-extrabold text-4xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide mb-3">
-            Momi
+            Momi Core
           </span>
           <div className="w-8 h-8 rounded-full border-2 border-emerald-500/30 border-t-emerald-400 animate-spin mb-3" />
-          <p className="text-xs text-zinc-400">Starting Momi safely...</p>
+          <p className="text-xs text-zinc-400">Starting Momi Core safely...</p>
         </div>
       </MobileAppShell>
     );
