@@ -84,13 +84,20 @@ export const AuthModal: React.FC = () => {
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
       <div className="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-zinc-100 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
-          <div>
-            <span className="font-serif italic font-extrabold text-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">
-              Momi Core
-            </span>
-            <p className="text-[11px] text-zinc-400 mt-0.5">
-              {mode === 'signin' ? 'Sign in to sync your profile, posts & wallet' : 'Create your Momi Core creator account'}
-            </p>
+          <div className="flex items-center gap-2.5">
+            <img
+              src={`${import.meta.env.BASE_URL}momigram-logo.png`}
+              alt="MomiGram logo"
+              className="w-10 h-10 rounded-xl object-cover border border-amber-500/40 shadow-md shrink-0"
+            />
+            <div>
+              <span className="font-serif italic font-extrabold text-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">
+                MomiGram
+              </span>
+              <p className="text-[11px] text-zinc-400 mt-0.5">
+                {mode === 'signin' ? 'Sign in to sync your profile, posts & wallet' : 'Create your MomiGram creator account'}
+              </p>
+            </div>
           </div>
           <button
             type="button"

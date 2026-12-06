@@ -27,7 +27,7 @@ export const MarketplaceScreen: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold">Momi Commerce</span>
+          <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold">MomiGram Commerce</span>
           <h2 className="text-lg font-bold text-zinc-100 mt-1">Creator Marketplace</h2>
         </div>
         <div className="text-right">

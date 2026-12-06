@@ -48,7 +48,7 @@ export const HomeScreen: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <Megaphone className="w-5 h-5 text-emerald-400 shrink-0" />
           <div>
-            <h4 className="text-xs font-bold text-white">Momi Arcade Tournament #12 Live!</h4>
+            <h4 className="text-xs font-bold text-white">MomiGram Arcade Tournament #12 Live!</h4>
             <p className="text-[11px] text-zinc-300">Play Ludo & 8-Ball Pool for 50,000 PKR prize pool.</p>
           </div>
         </div>
@@ -69,7 +69,7 @@ export const HomeScreen: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-semibold">Sponsored</span>
-                    <h5 className="text-xs font-bold text-zinc-100 mt-0.5">Momi Pro Creator Gear & Audio Drops</h5>
+                    <h5 className="text-xs font-bold text-zinc-100 mt-0.5">MomiGram Pro Creator Gear & Audio Drops</h5>
                   </div>
                 </div>
                 <button className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs rounded-xl shadow">

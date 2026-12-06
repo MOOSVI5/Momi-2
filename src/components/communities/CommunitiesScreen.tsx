@@ -9,7 +9,7 @@ export const CommunitiesScreen: React.FC = () => {
     <div className="w-full p-4 pb-20">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <span className="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full font-bold">Momi Communities</span>
+          <span className="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full font-bold">MomiGram Communities</span>
           <h2 className="text-lg font-bold text-zinc-100 mt-1">Pages & Groups</h2>
         </div>
       </div>

@@ -16,8 +16,13 @@ export const TopBar: React.FC = () => {
       {/* Brand Logo & Smartphone Install Trigger */}
       <div className="flex items-center gap-2 min-w-0">
         <div className="flex items-center gap-2 cursor-pointer shrink-0" onClick={() => setActiveScreen('home')}>
+          <img
+            src={`${import.meta.env.BASE_URL}momigram-logo.png`}
+            alt="MomiGram logo"
+            className="w-8 h-8 rounded-xl object-cover border border-amber-500/40 shadow-md shrink-0"
+          />
           <span className="font-serif italic font-extrabold text-lg sm:text-2xl whitespace-nowrap bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent tracking-wide">
-            Momi Core
+            MomiGram
           </span>
         </div>
         <PWAInstallButton />
@@ -30,7 +35,7 @@ export const TopBar: React.FC = () => {
             type="button"
             onClick={openAuthModal}
             className="px-2 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1 mr-1 transition"
-            title="Sign in to Momi Core"
+            title="Sign in to MomiGram"
           >
             <LogIn className="w-3 h-3" />
             <span>Sign In</span>
@@ -58,7 +63,7 @@ export const TopBar: React.FC = () => {
         <button 
           onClick={() => setActiveScreen('ai_assistant')}
           className="p-1.5 sm:p-2 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition"
-          title="Momi Core AI Assistant"
+          title="MomiGram AI Assistant"
         >
           <Sparkles className="w-5 h-5" />
         </button>

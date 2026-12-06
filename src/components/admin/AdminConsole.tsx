@@ -15,7 +15,7 @@ export const AdminConsole: React.FC = () => {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-6 h-6 text-emerald-400" />
-          <h2 className="text-lg font-bold text-zinc-100">Momi Core Owner & Admin Console</h2>
+          <h2 className="text-lg font-bold text-zinc-100">MomiGram Owner & Admin Console</h2>
         </div>
         <button onClick={() => setActiveScreen('home')} className="text-zinc-400 hover:text-white px-3 py-1 bg-zinc-900 rounded-full text-xs">
           ✕ Exit

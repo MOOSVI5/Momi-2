@@ -201,7 +201,7 @@ export const ProfileScreen: React.FC = () => {
             onClick={openAuthModal}
             className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2"
           >
-            <LogIn className="w-4 h-4" /> Sign In or Create Momi Core Account
+            <LogIn className="w-4 h-4" /> Sign In or Create MomiGram Account
           </button>
         ) : (
           <div className="flex items-center gap-2 w-full">
@@ -236,7 +236,7 @@ export const ProfileScreen: React.FC = () => {
           </div>
         ) : (
           <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6 text-center text-xs text-zinc-400">
-            No posts published yet. Tap Create to share your first post on Momi Core.
+            No posts published yet. Tap Create to share your first post on MomiGram.
           </div>
         )}
       </div>

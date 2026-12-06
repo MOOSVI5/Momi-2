@@ -15,7 +15,7 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'icon.svg',
+          'momigram-logo.png',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -23,8 +23,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: basePath,
-          name: 'Momi Core - Social, Creator Studio & Arcade',
-          short_name: 'Momi Core',
+          name: 'MomiGram - Social, Creator Studio & Arcade',
+          short_name: 'MomiGram',
           description: 'Installable social media, creator studio, marketplace, and arcade web application.',
           theme_color: '#059669',
           background_color: '#09090b',

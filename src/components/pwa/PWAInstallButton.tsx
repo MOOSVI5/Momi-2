@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Smartphone, X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
 import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 
@@ -25,7 +25,7 @@ export const PWAInstallButton: React.FC = () => {
         type="button"
         onClick={handleClick}
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition"
-        title="Install Momi Core on your smartphone"
+        title="Install MomiGram on your smartphone"
       >
         <Download className="w-3.5 h-3.5" />
         <span>Install</span>
@@ -35,9 +35,13 @@ export const PWAInstallButton: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
           <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 max-w-sm w-full text-zinc-100 shadow-2xl">
             <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2 text-emerald-400">
-                <Smartphone className="w-5 h-5" />
-                <h3 className="font-bold text-base">Install Momi Core</h3>
+              <div className="flex items-center gap-2.5 text-emerald-400">
+                <img
+                  src={`${import.meta.env.BASE_URL}momigram-logo.png`}
+                  alt="MomiGram icon"
+                  className="w-7 h-7 rounded-lg object-cover border border-amber-500/40 shadow"
+                />
+                <h3 className="font-bold text-base">Install MomiGram</h3>
               </div>
               <button
                 type="button"
@@ -49,7 +53,7 @@ export const PWAInstallButton: React.FC = () => {
             </div>
 
             <p className="text-xs text-zinc-300 mb-4 leading-relaxed">
-              Add Momi Core to your smartphone home screen for full-screen standalone launch and offline support:
+              Add MomiGram to your smartphone home screen for full-screen standalone launch and offline support:
             </p>
 
             {isIOS ? (

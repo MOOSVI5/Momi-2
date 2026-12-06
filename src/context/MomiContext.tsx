@@ -370,7 +370,7 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!client || supabaseStatus !== 'ready') return null;
     if (!isAuthenticated || currentUser.id === 'guest') {
       openAuthModal();
-      showNotice('Sign in to save your activity on Momi Core.', 'info');
+      showNotice('Sign in to save your activity on MomiGram.', 'info');
       return null;
     }
     return client;
@@ -383,7 +383,7 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (error) return { ok: false, error: error.message };
     if (data.user) {
       await hydrateFromSupabase(client, data.user);
-      showNotice('Signed in to Momi Core!', 'success');
+      showNotice('Signed in to MomiGram!', 'success');
     }
     return { ok: true };
   }, [hydrateFromSupabase, showNotice]);
@@ -415,7 +415,7 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (error) return { ok: false, error: error.message };
       if (data.session && data.user) {
         await hydrateFromSupabase(client, data.user);
-        showNotice('Welcome to Momi Core!', 'success');
+        showNotice('Welcome to MomiGram!', 'success');
         return { ok: true };
       }
       return { ok: true, needsEmailVerification: true };
@@ -665,7 +665,7 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
             if (saved?.id) {
               setPosts((prev) => prev.map((p) => (p.id === tempId ? { ...p, id: saved.id } : p)));
             }
-            showNotice('Post published to Momi Core!', 'success');
+            showNotice('Post published to MomiGram!', 'success');
           })
           .catch((err) => {
             setPosts((prev) => prev.filter((p) => p.id !== tempId));
@@ -872,7 +872,7 @@ export const MomiProvider: React.FC<{ children: React.ReactNode }> = ({ children
     (streamId: string, giftName: string, costCredits: number) => {
       if (supabaseStatus === 'ready' && !requireSignedInForCloud()) return false;
       if (currentUser.walletBalance < costCredits) {
-        showNotice('Insufficient Momi Credits! Please top up in Wallet.', 'error');
+        showNotice('Insufficient MomiGram Credits! Please top up in Wallet.', 'error');
         return false;
       }
       setCurrentUser((prev) => ({ ...prev, walletBalance: prev.walletBalance - costCredits }));

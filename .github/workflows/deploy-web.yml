@@ -1,4 +1,4 @@
-name: Deploy Momi Core Web App to GitHub Pages
+name: Deploy MomiGram Web App to GitHub Pages
 
 on:
   push:
@@ -50,7 +50,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Momi Core Web App (${{ github.sha }})"
+          git commit -m "Deploy MomiGram Web App (${{ github.sha }})"
           git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
 
       - name: Enable & Configure GitHub Pages Site
@@ -80,6 +80,6 @@ jobs:
         run: |
           SITE_URL="${{ steps.pages_api.outputs.url }}"
           {
-            echo "### Momi Core Web App Live URL"
+            echo "### MomiGram Web App Live URL"
             echo "$SITE_URL"
           } >> "$GITHUB_STEP_SUMMARY"

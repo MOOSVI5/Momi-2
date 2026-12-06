@@ -25,7 +25,7 @@ export const WalletScreen: React.FC = () => {
     const credits = Math.floor(pkr * 0.5);
     submitPkrTransfer(transferMethod, tidInput, pkr, credits);
     setTidInput('');
-    showNotice(`PKR Transfer of PKR ${pkr} submitted successfully! Pending verification by Momi Admin.`, 'success');
+    showNotice(`PKR Transfer of PKR ${pkr} submitted successfully! Pending verification by MomiGram Admin.`, 'success');
   };
 
   return (
@@ -35,7 +35,7 @@ export const WalletScreen: React.FC = () => {
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Wallet className="w-5 h-5 text-emerald-400" />
-            <span className="text-xs uppercase tracking-wider font-semibold text-zinc-300">Momi Vault & Wallet</span>
+            <span className="text-xs uppercase tracking-wider font-semibold text-zinc-300">MomiGram Vault & Wallet</span>
           </div>
           <span className="bg-emerald-500/20 text-emerald-300 text-[10px] px-2.5 py-1 rounded-full font-bold flex items-center gap-1">
             <Award className="w-3 h-3" /> {currentUser.tier}
@@ -44,7 +44,7 @@ export const WalletScreen: React.FC = () => {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-zinc-950/60 p-3 rounded-2xl border border-emerald-500/20">
-            <span className="text-[10px] text-zinc-400 block">Momi Credits</span>
+            <span className="text-[10px] text-zinc-400 block">MomiGram Credits</span>
             <span className="text-xl font-extrabold text-emerald-400">🪙 {currentUser.walletBalance.toLocaleString()}</span>
           </div>
           <div className="bg-zinc-950/60 p-3 rounded-2xl border border-emerald-500/20">
@@ -112,8 +112,8 @@ export const WalletScreen: React.FC = () => {
           </div>
 
           <div className="bg-zinc-950 p-3 rounded-xl border border-zinc-800 text-xs text-zinc-300 space-y-1">
-            <p className="font-semibold text-emerald-400">Official Momi Account Details:</p>
-            <p>Title: Momi Technologies Pakistan</p>
+            <p className="font-semibold text-emerald-400">Official MomiGram Account Details:</p>
+            <p>Title: MomiGram Technologies Pakistan</p>
             <p>{transferMethod === 'bank' ? 'IBAN: PK36MOMI0000012345678901' : 'Account: 0300-1234567'}</p>
           </div>
 

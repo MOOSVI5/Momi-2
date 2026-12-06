@@ -24,7 +24,7 @@ export const MomiAiAssistantBottomSheet: React.FC = () => {
 
     setTimeout(() => {
       setGeneratedCaption(
-        `Exploring the ultimate vibes of ${topic.trim()}! Loving this moment on Momi — join the community and check out the latest drop.\n\n#${cleanTag || 'MomiDrop'} #MomiCreator #Trending #Community`
+        `Exploring the ultimate vibes of ${topic.trim()}! Loving this moment on MomiGram — join the community and check out the latest drop.\n\n#${cleanTag || 'MomiGramDrop'} #MomiGram #Trending #Community`
       );
       setLoading(false);
     }, 350);
@@ -44,7 +44,7 @@ export const MomiAiAssistantBottomSheet: React.FC = () => {
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-zinc-100">Momi AI Assistant</h2>
+            <h2 className="text-base font-bold text-zinc-100">MomiGram AI Assistant</h2>
             <p className="text-[11px] text-zinc-400">Creator Caption & Content Assistant</p>
           </div>
         </div>

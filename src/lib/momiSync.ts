@@ -88,7 +88,7 @@ function sanitizeUsername(raw: string, fallbackUid: string): string {
 export function createGuestUser(): UserProfile {
   return {
     id: 'guest',
-    name: 'Momi Core Guest',
+    name: 'MomiGram Guest',
     handle: '@guest',
     avatar: DEFAULT_AVATAR,
     bio: 'Sign in to publish posts, send messages, place orders, and sync your wallet across devices.',
@@ -117,7 +117,7 @@ export async function ensureUserProfileAndWallet(
       ? metadata.full_name.trim().slice(0, 80)
       : typeof metadata.name === 'string' && metadata.name.trim()
         ? metadata.name.trim().slice(0, 80)
-        : email.split('@')[0] || 'Momi Creator';
+        : email.split('@')[0] || 'MomiGram Creator';
 
   const rawHandleSource =
     typeof metadata.username === 'string' && metadata.username.trim()
@@ -147,7 +147,7 @@ export async function ensureUserProfileAndWallet(
           username: candidateUsername,
           email,
           display_name: rawDisplay,
-          bio: 'Creator on Momi Core',
+          bio: 'Creator on MomiGram',
           avatar_url: avatarUrl,
           is_verified: isAdmin,
           role: 'USER',
@@ -167,7 +167,7 @@ export async function ensureUserProfileAndWallet(
             username: uniqueUsername,
             email,
             display_name: rawDisplay,
-            bio: 'Creator on Momi Core',
+            bio: 'Creator on MomiGram',
             avatar_url: avatarUrl,
             is_verified: isAdmin,
             role: 'USER',
@@ -210,7 +210,7 @@ export async function ensureUserProfileAndWallet(
     name: String(profileRow?.display_name || rawDisplay),
     handle: username.startsWith('@') ? username : `@${username}`,
     avatar: sanitizeMediaUrl(profileRow?.avatar_url || profileRow?.avatar_data, avatarUrl),
-    bio: String(profileRow?.bio || 'Creator on Momi Core'),
+    bio: String(profileRow?.bio || 'Creator on MomiGram'),
     verified: Boolean(profileRow?.is_verified || isAdmin),
     tier: mapTier(walletRow?.account_tier),
     role: mapRole(profileRow?.role, email),
@@ -349,7 +349,7 @@ export async function fetchPublicFeedSnapshot(
     hostId: String(row.user_id),
     hostName: String(row.display_name || row.username || 'Host'),
     hostAvatar: DEFAULT_AVATAR,
-    title: String(row.title || 'Live on Momi Core'),
+    title: String(row.title || 'Live on MomiGram'),
     viewerCount: Number(row.viewer_count || 0),
     category: String(row.category || 'Live'),
     isLive: Boolean(row.is_live),
@@ -366,7 +366,7 @@ export async function fetchPublicFeedSnapshot(
     return {
       id: String(row.id),
       merchantId: String(row.seller_uid),
-      merchantName: String(row.store_name || row.seller_username || 'Momi Merchant'),
+      merchantName: String(row.store_name || row.seller_username || 'MomiGram Merchant'),
       title: String(row.title || ''),
       description: String(row.description || ''),
       pricePkr,
@@ -556,7 +556,7 @@ export async function fetchUserScopedSnapshot(
   const notifications: NotificationItem[] = notificationsRows.map((n) => ({
     id: String(n.id),
     userId: String(n.user_id),
-    actorName: String(n.actor_username || 'Momi Core'),
+    actorName: String(n.actor_username || 'MomiGram'),
     actorAvatar: DEFAULT_AVATAR,
     type: n.is_follow_action ? 'follow' : 'system',
     title: String(n.actor_username || 'Activity'),
@@ -671,7 +671,7 @@ export async function insertPostToSupabase(
     .insert({
       user_id: uid,
       author_username: cleanHandle,
-      author_display_name: profile.name.slice(0, 80) || 'Momi Creator',
+      author_display_name: profile.name.slice(0, 80) || 'MomiGram Creator',
       author_verified: profile.verified,
       location: (postData.location || 'Pakistan').slice(0, 120),
       image_url: primaryImage,

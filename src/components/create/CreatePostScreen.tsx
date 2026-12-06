@@ -28,7 +28,7 @@ export const CreatePostScreen: React.FC = () => {
     }
     
     // Extract hashtags
-    const hashtags = caption.match(/#[a-zA-Z0-9_]+/g) || ['#MomiApp'];
+    const hashtags = caption.match(/#[a-zA-Z0-9_]+/g) || ['#MomiGram'];
     const mentions = caption.match(/@[a-zA-Z0-9_]+/g) || [];
 
     createPost({
@@ -146,7 +146,7 @@ export const CreatePostScreen: React.FC = () => {
           type="submit"
           className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition"
         >
-          Publish to Momi Network 🚀
+          Publish to MomiGram 🚀
         </button>
       </form>
     </div>

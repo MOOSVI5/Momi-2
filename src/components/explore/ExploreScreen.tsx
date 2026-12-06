@@ -37,7 +37,7 @@ export const ExploreScreen: React.FC = () => {
       <div className="mb-6">
         <div className="flex items-center gap-1.5 text-xs font-bold text-amber-400 mb-2.5">
           <TrendingUp className="w-4 h-4" />
-          <span>Trending on Momi</span>
+          <span>Trending on MomiGram</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {trendingTags.map((tag, i) => (
