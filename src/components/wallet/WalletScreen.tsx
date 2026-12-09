@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useMomi } from '../../context/MomiContext';
-import { Wallet, CreditCard, Send, ShieldCheck, CheckCircle2, Award, History } from 'lucide-react';
+import { Wallet, Award } from 'lucide-react';
+import { Web3WalletPanel } from './Web3WalletPanel';
 
 export const WalletScreen: React.FC = () => {
   const { currentUser, buyCreditsPack, submitPkrTransfer, transactions, showNotice } = useMomi();
-  const [activeTab, setActiveTab] = useState<'credits' | 'pkr' | 'history'>('credits');
+  const [activeTab, setActiveTab] = useState<'credits' | 'pkr' | 'web3' | 'history'>('credits');
   const [transferMethod, setTransferMethod] = useState<'jazzcash' | 'easypaisa' | 'bank'>('jazzcash');
   const [tidInput, setTidInput] = useState('');
   const [pkrAmountInput, setPkrAmountInput] = useState('2000');
@@ -45,31 +46,41 @@ export const WalletScreen: React.FC = () => {
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-zinc-950/60 p-3 rounded-2xl border border-emerald-500/20">
             <span className="text-[10px] text-zinc-400 block">MomiGram Credits</span>
-            <span className="text-xl font-extrabold text-emerald-400">🪙 {currentUser.walletBalance.toLocaleString()}</span>
+            <span className="text-xl font-extrabold text-emerald-400 tabular-nums">🪙 {currentUser.walletBalance.toLocaleString()}</span>
           </div>
           <div className="bg-zinc-950/60 p-3 rounded-2xl border border-emerald-500/20">
             <span className="text-[10px] text-zinc-400 block">PKR Balance</span>
-            <span className="text-xl font-extrabold text-amber-400">₨ {currentUser.pkrBalance.toLocaleString()}</span>
+            <span className="text-xl font-extrabold text-amber-400 tabular-nums">₨ {currentUser.pkrBalance.toLocaleString()}</span>
           </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 mb-4">
-        {(['credits', 'pkr', 'history'] as const).map((tab) => (
+      <div className="grid grid-cols-4 gap-1.5 mb-4">
+        {(['credits', 'pkr', 'web3', 'history'] as const).map((tab) => (
           <button
             key={tab}
+            type="button"
             onClick={() => setActiveTab(tab)}
-            className={`flex-1 py-2 rounded-xl text-xs font-semibold capitalize transition ${
-              activeTab === tab 
-                ? 'bg-emerald-600 text-white shadow' 
+            className={`py-2.5 px-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${
+              activeTab === tab
+                ? 'bg-emerald-600 text-white shadow'
                 : 'bg-zinc-900 text-zinc-400 hover:text-white'
             }`}
           >
-            {tab === 'credits' ? 'Buy Credits' : tab === 'pkr' ? 'PKR Transfer' : 'Transactions'}
+            {tab === 'credits'
+              ? 'Credits'
+              : tab === 'pkr'
+                ? 'PKR'
+                : tab === 'web3'
+                  ? 'Web3 ERC-20'
+                  : 'History'}
           </button>
         ))}
       </div>
+
+      {/* Web3 ERC-20 Tab */}
+      {activeTab === 'web3' && <Web3WalletPanel />}
 
       {/* Buy Credits Tab */}
       {activeTab === 'credits' && (

@@ -33,6 +33,8 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_MOMI_TOKEN_ADDRESS: ${{ secrets.VITE_MOMI_TOKEN_ADDRESS }}
+          VITE_MOMI_CHAIN_ID: ${{ secrets.VITE_MOMI_CHAIN_ID }}
         run: |
           npm install --legacy-peer-deps
           npm run build
